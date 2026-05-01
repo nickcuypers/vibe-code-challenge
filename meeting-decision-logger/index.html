@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meeting Decision Logger</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Meeting workspace</p>
+          <h1>Decision Logger</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="ghost-button" id="clearAllButton" type="button">Clear</button>
+          <button class="primary-button" id="copySummaryButton" type="button">Copy summary</button>
+        </div>
+      </header>
+
+      <section class="workspace" aria-label="Meeting decision logger workspace">
+        <aside class="input-panel" aria-label="Capture meeting items">
+          <form class="capture-form" id="decisionForm">
+            <div class="section-heading">
+              <p class="eyebrow">Decision</p>
+              <h2>Capture decision</h2>
+            </div>
+
+            <label for="decisionText">Decision</label>
+            <textarea
+              id="decisionText"
+              name="decisionText"
+              rows="4"
+              placeholder="What was decided?"
+              required
+            ></textarea>
+
+            <div class="field-grid">
+              <div>
+                <label for="decisionOwner">Owner</label>
+                <input id="decisionOwner" name="decisionOwner" type="text" placeholder="Name" required />
+              </div>
+              <div>
+                <label for="decisionDueDate">Due date</label>
+                <input id="decisionDueDate" name="decisionDueDate" type="date" required />
+              </div>
+            </div>
+
+            <label for="decisionNotes">Notes</label>
+            <input id="decisionNotes" name="decisionNotes" type="text" placeholder="Optional context" />
+
+            <button class="primary-button full-width" type="submit">Add decision</button>
+          </form>
+
+          <form class="capture-form compact" id="questionForm">
+            <div class="section-heading">
+              <p class="eyebrow">Open item</p>
+              <h2>Add unresolved question</h2>
+            </div>
+
+            <label for="questionText">Question</label>
+            <textarea
+              id="questionText"
+              name="questionText"
+              rows="3"
+              placeholder="What still needs an answer?"
+              required
+            ></textarea>
+
+            <label for="questionOwner">Owner</label>
+            <input id="questionOwner" name="questionOwner" type="text" placeholder="Optional owner" />
+
+            <button class="secondary-button full-width" type="submit">Add question</button>
+          </form>
+        </aside>
+
+        <section class="log-panel" aria-label="Captured meeting items">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Live log</p>
+              <h2>Decisions and questions</h2>
+            </div>
+            <p class="count-pill" id="meetingStats">0 decisions, 0 questions</p>
+          </div>
+
+          <div class="list-group">
+            <div class="list-header">
+              <h3>Decisions</h3>
+              <span id="decisionCount">0</span>
+            </div>
+            <ul class="item-list" id="decisionList" aria-live="polite"></ul>
+          </div>
+
+          <div class="list-group">
+            <div class="list-header">
+              <h3>Unresolved questions</h3>
+              <span id="questionCount">0</span>
+            </div>
+            <ul class="item-list question-list" id="questionList" aria-live="polite"></ul>
+          </div>
+        </section>
+
+        <aside class="summary-panel" aria-label="Generated follow-up summary">
+          <div class="section-heading">
+            <p class="eyebrow">Generated</p>
+            <h2>Follow-up summary</h2>
+          </div>
+          <pre id="summaryOutput">Add a decision or unresolved question to generate a follow-up summary.</pre>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
